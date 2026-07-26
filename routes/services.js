@@ -3,12 +3,13 @@ const router = express.Router();
 const Service = require('../models/Service');
 const auth = require('../middleware/auth');
 const authorize = require('../middleware/role');
-
+const dbConnect = require('../config/database');
 // ====================== PUBLIC ROUTES ======================
 
 // Get all active services (for frontend booking)
 router.get('/', async (req, res) => {
   try {
+      await dbConnect();
     const services = await Service.find({ isActive: true }).sort({ name: 1 });
     res.json(services);
   } catch (err) {

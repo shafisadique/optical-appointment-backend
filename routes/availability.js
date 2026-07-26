@@ -16,20 +16,15 @@ router.get('/', async (req, res) => {
   try {
 
     let availability = await Availability.findOne();
-
     if (!availability) {
       availability = await Availability.create({
         dailyLimit: 20,
         blockedDates: []
       });
     }
-
     res.json(availability);
-
   } catch (err) {
-
     console.error(err);
-
     res.status(500).json({
       success: false,
       message: 'Server Error'
