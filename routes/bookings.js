@@ -150,7 +150,7 @@ router.patch('/:id', auth, authorize('admin'), async (req, res) => {
     res.json({
       success: true,
       booking,
-      whatsappLink
+      whatsappLink 
     });
 
   } catch (err) {
